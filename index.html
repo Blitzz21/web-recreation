@@ -1,0 +1,1284 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jupiter Pool Service</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --blue: #005a93;
+        --deep-blue: #005889;
+        --text-blue: #00609d;
+        --light-gray: #e9e9e9;
+        --body-gray: #6f7880;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        color: var(--body-gray);
+        font-family: "Open Sans", Arial, Helvetica, sans-serif;
+        background: #fff;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .top-strip {
+        height: 28px;
+        color: #fff;
+        background: var(--deep-blue);
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 28px;
+      }
+
+      .top-strip__inner {
+        width: min(1135px, calc(100% - 34px));
+        height: 100%;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .top-phone {
+        transition: color 180ms ease;
+        white-space: nowrap;
+      }
+
+      .top-phone:hover,
+      .top-phone:focus-visible {
+        color: #bfe9ff;
+      }
+
+      .quick-links {
+        display: flex;
+        align-items: center;
+        gap: 29px;
+        font-size: 13px;
+      }
+
+      .quick-links a {
+        transition: color 180ms ease, transform 180ms ease;
+      }
+
+      .quick-links a:hover,
+      .quick-links a:focus-visible {
+        color: #d9f2ff;
+        transform: translateY(-1px);
+      }
+
+      .site-header {
+        position: relative;
+        z-index: 20;
+        height: 88px;
+        background: #fff;
+      }
+
+      .site-header__inner {
+        width: min(1135px, calc(100% - 34px));
+        height: 100%;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .brand {
+        color: var(--text-blue);
+        font-size: 36px;
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: 0;
+        text-transform: uppercase;
+      }
+
+      .desktop-nav {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        color: #777;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .desktop-services {
+        position: relative;
+      }
+
+      .desktop-nav > a,
+      .desktop-services > a {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        min-height: 34px;
+        transition: color 180ms ease;
+      }
+
+      .desktop-nav > a::before,
+      .desktop-services > a::before {
+        position: absolute;
+        right: 0;
+        bottom: 2px;
+        left: 0;
+        height: 2px;
+        background: #26a3ef;
+        content: "";
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 180ms ease;
+      }
+
+      .desktop-nav a.active,
+      .desktop-nav a:hover {
+        color: #26a3ef;
+      }
+
+      .desktop-nav > a:hover::before,
+      .desktop-nav > a:focus-visible::before,
+      .desktop-nav > a.active::before,
+      .desktop-services:hover > a::before,
+      .desktop-services:focus-within > a::before {
+        transform: scaleX(1);
+      }
+
+      .desktop-nav .with-caret::after {
+        content: "";
+        display: inline-block;
+        width: 0;
+        height: 0;
+        margin-left: 8px;
+        vertical-align: middle;
+        border-top: 5px solid #777;
+        border-left: 4px solid transparent;
+        border-right: 4px solid transparent;
+      }
+
+      .desktop-services-menu {
+        position: absolute;
+        top: 52px;
+        left: 0;
+        display: none;
+        width: 240px;
+        padding: 26px 0 18px;
+        border-top: 3px solid #1fa6f2;
+        background: #fff;
+        box-shadow: none;
+      }
+
+      .desktop-services:hover .desktop-services-menu,
+      .desktop-services:focus-within .desktop-services-menu,
+      .desktop-services.open .desktop-services-menu {
+        display: block;
+      }
+
+      .desktop-services-menu a {
+        display: block;
+        height: 40px;
+        padding: 0 41px;
+        color: #666;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 40px;
+        transition: background-color 180ms ease, color 180ms ease, padding-left 180ms ease;
+        white-space: nowrap;
+      }
+
+      .desktop-services-menu a:hover,
+      .desktop-services-menu a:focus-visible {
+        color: var(--text-blue);
+        background: #f6f6f6;
+        padding-left: 47px;
+      }
+
+      .menu-toggle {
+        display: none;
+        width: 34px;
+        height: 34px;
+        color: #149bed;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+      }
+
+      .menu-toggle span,
+      .menu-toggle span::before,
+      .menu-toggle span::after {
+        display: block;
+        width: 18px;
+        height: 2px;
+        margin: 0 auto;
+        background: currentColor;
+        content: "";
+      }
+
+      .menu-toggle span::before {
+        transform: translateY(-6px);
+      }
+
+      .menu-toggle span::after {
+        transform: translateY(4px);
+      }
+
+      .mobile-menu {
+        position: absolute;
+        top: calc(100% - 5px);
+        left: 50%;
+        display: block;
+        width: min(80vw, 614px);
+        max-height: 0;
+        padding: 0 31px;
+        overflow: hidden;
+        pointer-events: none;
+        transform: translate(-50%, -12px);
+        visibility: hidden;
+        opacity: 0;
+        border-top: 3px solid #21a4f3;
+        background: #fff;
+        box-shadow: 0 1px 10px rgba(0, 0, 0, 0.22);
+        transition:
+          max-height 300ms ease,
+          padding 300ms ease,
+          opacity 180ms ease,
+          transform 300ms ease,
+          visibility 0s linear 300ms;
+      }
+
+      .mobile-menu.open {
+        max-height: 650px;
+        padding: 31px 31px 30px;
+        pointer-events: auto;
+        transform: translate(-50%, 0);
+        visibility: visible;
+        opacity: 1;
+        transition:
+          max-height 300ms ease,
+          padding 300ms ease,
+          opacity 180ms ease,
+          transform 300ms ease,
+          visibility 0s;
+      }
+
+      .mobile-menu__list {
+        background: #fff;
+      }
+
+      .mobile-menu a,
+      .mobile-menu .service-label {
+        display: block;
+        height: 44px;
+        padding: 0 34px;
+        color: #686868;
+        border-bottom: 1px solid #ebebeb;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 44px;
+      }
+
+      .mobile-menu a {
+        transition: background-color 180ms ease, color 180ms ease, padding-left 180ms ease;
+      }
+
+      .mobile-menu a:hover,
+      .mobile-menu a:focus-visible {
+        color: var(--text-blue);
+        background: #f8f8f8;
+        padding-left: 41px;
+      }
+
+      .mobile-menu .sub-link:hover,
+      .mobile-menu .sub-link:focus-visible {
+        padding-left: 71px;
+      }
+
+      .mobile-menu .service-label {
+        background: #f5f5f5;
+      }
+
+      .mobile-menu .sub-link {
+        padding-left: 64px;
+      }
+
+      .hero {
+        position: relative;
+        height: 226px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background-image: linear-gradient(
+            rgba(0, 81, 134, 0.88),
+            rgba(0, 81, 134, 0.88)
+          ),
+          url("assets/hero.jpg");
+        background-position: center 63%;
+        background-size: cover;
+      }
+
+      .hero h1 {
+        position: relative;
+        margin: 0;
+        color: #fff;
+        font-size: 38px;
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: 0;
+        text-align: center;
+        text-transform: uppercase;
+      }
+
+      .services {
+        padding: 50px 0 48px;
+        background: #fff;
+      }
+
+      .service-grid {
+        width: min(1078px, calc(100% - 40px));
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 43px;
+      }
+
+      .service-card {
+        overflow: hidden;
+        background: var(--light-gray);
+      }
+
+      .service-card__title,
+      .panel-title {
+        height: 45px;
+        padding: 0 22px;
+        color: #fff;
+        border-radius: 3px;
+        background: var(--blue);
+        font-size: 15px;
+        font-weight: 400;
+        line-height: 45px;
+        text-transform: uppercase;
+      }
+
+      .service-card__body {
+        min-height: 317px;
+        padding: 25px 31px 28px;
+        text-align: center;
+      }
+
+      .service-card__body img {
+        width: 240px;
+        height: 100px;
+        margin: 0 auto 27px;
+        object-fit: cover;
+        border: 5px solid #fff;
+      }
+
+      .service-card__body p {
+        margin: 0 0 21px;
+        color: #737d85;
+        font-size: 13px;
+        line-height: 1.75;
+        text-align: justify;
+      }
+
+      .read-more,
+      .submit-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 32px;
+        padding: 0 18px;
+        color: #fff;
+        border: 0;
+        border-radius: 3px;
+        background: var(--blue);
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        transition:
+          background-color 180ms ease,
+          box-shadow 180ms ease,
+          transform 180ms ease;
+      }
+
+      .read-more:hover,
+      .read-more:focus-visible,
+      .submit-button:hover,
+      .submit-button:focus-visible {
+        background: #004979;
+        box-shadow: 0 5px 12px rgba(0, 64, 105, 0.24);
+        transform: translateY(-2px);
+      }
+
+      .cta {
+        padding: 64px 20px 72px;
+        text-align: center;
+        border-top: 7px solid var(--blue);
+        background: #e5e2e2;
+      }
+
+      .cta h2 {
+        margin: 0 0 15px;
+        color: var(--text-blue);
+        font-size: 32px;
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: 0;
+      }
+
+      .cta p {
+        margin: 0 0 13px;
+        color: var(--text-blue);
+        font-size: 14px;
+        font-weight: 400;
+      }
+
+      .cta .callout {
+        margin: 0;
+        color: var(--text-blue);
+        font-size: 22px;
+        font-weight: 700;
+      }
+
+      .content {
+        padding: 68px 0 78px;
+        background: #fff;
+      }
+
+      .content__inner {
+        width: min(1000px, calc(100% - 40px));
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(0, 670px) 340px;
+        gap: 62px;
+        align-items: start;
+      }
+
+      .panel-title {
+        height: 39px;
+        padding: 0 21px;
+        font-size: 16px;
+        line-height: 39px;
+        text-transform: none;
+      }
+
+      .article-list {
+        padding-top: 28px;
+      }
+
+      .article {
+        display: grid;
+        grid-template-columns: 210px minmax(0, 1fr);
+        gap: 20px;
+        margin-bottom: 57px;
+        align-items: start;
+      }
+
+      .article:last-child {
+        margin-bottom: 0;
+      }
+
+      .article img {
+        width: 210px;
+        height: 153px;
+        object-fit: cover;
+        border: 1px solid #bfbfbf;
+      }
+
+      .article h3 {
+        margin: -3px 0 5px;
+        color: #333;
+        font-size: 25px;
+        font-weight: 400;
+        line-height: 1.25;
+      }
+
+      .article p {
+        margin: 0;
+        color: #67727a;
+        font-size: 13px;
+        line-height: 1.55;
+      }
+
+      .contact-panel .panel-title {
+        margin-bottom: 30px;
+      }
+
+      .contact-form {
+        display: grid;
+        gap: 10px;
+      }
+
+      .field-wrap {
+        position: relative;
+      }
+
+      .contact-form input {
+        width: 100%;
+        height: 48px;
+        padding: 0 18px;
+        color: #777;
+        border: 0;
+        background: #ededed;
+        font-size: 13px;
+        outline: none;
+      }
+
+      .contact-form input::placeholder {
+        color: #8a8a8a;
+      }
+
+      .input-icon {
+        position: absolute;
+        right: 13px;
+        top: 50%;
+        width: 15px;
+        height: 15px;
+        transform: translateY(-50%);
+        border-radius: 3px;
+        color: #fff;
+        background: #dc433f;
+        font-size: 10px;
+        font-weight: 700;
+        line-height: 15px;
+        text-align: center;
+      }
+
+      .captcha-row {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 11px;
+      }
+
+      .captcha-row span {
+        color: #777;
+        font-size: 13px;
+      }
+
+      .captcha-row input {
+        width: 51px;
+        height: 48px;
+        padding: 0;
+        text-align: center;
+      }
+
+      .submit-button {
+        width: 100px;
+        height: 48px;
+        padding: 0;
+        font-size: 16px;
+        font-weight: 400;
+      }
+
+      .footer-main {
+        padding: 78px 0 76px;
+        color: #fff;
+        background: var(--deep-blue);
+      }
+
+      .footer__inner {
+        width: min(1000px, calc(100% - 40px));
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 295px 295px 295px;
+        gap: 65px;
+      }
+
+      .footer-column h2 {
+        margin: 0 0 27px;
+        padding-bottom: 11px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.75);
+        font-size: 22px;
+        font-weight: 400;
+        line-height: 1.2;
+        text-transform: uppercase;
+      }
+
+      .footer-column ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .footer-column li,
+      .footer-column p,
+      .topic-links a {
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1.75;
+      }
+
+      .footer-column li a {
+        display: inline-block;
+        transition: color 180ms ease;
+      }
+
+      .footer-column li a:hover,
+      .footer-column li a:focus-visible {
+        color: #bfe9ff;
+      }
+
+      .topic-links {
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 9px;
+        row-gap: 8px;
+      }
+
+      .topic-links a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 24px;
+        padding: 0 9px;
+        background: rgba(0, 74, 119, 0.55);
+        box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.12);
+        transition:
+          background-color 180ms ease,
+          box-shadow 180ms ease,
+          transform 180ms ease;
+      }
+
+      .topic-links a:hover,
+      .topic-links a:focus-visible {
+        background: #004979;
+        box-shadow: 0 4px 10px rgba(0, 47, 77, 0.28);
+        transform: translateY(-2px);
+      }
+
+      .footer-contact p {
+        margin: 0 0 26px;
+      }
+
+      .copyright {
+        height: 74px;
+        color: #626262;
+        background: #000;
+        font-size: 12px;
+        line-height: 74px;
+      }
+
+      .copyright__inner {
+        width: min(1000px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      @media (max-width: 991px) {
+        .quick-links,
+        .desktop-nav {
+          display: none;
+        }
+
+        .menu-toggle {
+          display: block;
+        }
+
+        .top-strip {
+          height: 20px;
+          font-size: 10px;
+          line-height: 20px;
+        }
+
+        .top-strip__inner {
+          width: min(80vw, 614px);
+          justify-content: flex-start;
+        }
+
+        .site-header {
+          height: 45px;
+        }
+
+        .site-header__inner {
+          width: min(80vw, 614px);
+        }
+
+        .brand {
+          font-size: 24px;
+        }
+
+        .hero {
+          height: 112px;
+          background-position: center 64%;
+        }
+
+        .hero h1 {
+          max-width: 360px;
+          font-size: 26px;
+        }
+
+        .services {
+          padding: 27px 0 29px;
+        }
+
+        .service-grid {
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 16px;
+        }
+
+        .service-card {
+          width: min(70vw, 331px);
+        }
+
+        .service-card__title {
+          height: 26px;
+          padding: 0 14px;
+          font-size: 11px;
+          line-height: 26px;
+        }
+
+        .service-card__body {
+          min-height: 0;
+          padding: 23px 25px 18px;
+        }
+
+        .service-card__body img {
+          width: min(58vw, 180px);
+          height: auto;
+          margin-bottom: 18px;
+          border-width: 4px;
+        }
+
+        .service-card__body p {
+          margin-bottom: 13px;
+          font-size: 10px;
+          line-height: 1.7;
+          text-align: left;
+        }
+
+        .read-more {
+          height: 20px;
+          padding: 0 12px;
+          font-size: 8px;
+        }
+
+        .cta {
+          padding: 37px 24px 39px;
+          border-top-width: 5px;
+        }
+
+        .cta h2 {
+          max-width: 360px;
+          margin: 0 auto 13px;
+          font-size: 22px;
+          line-height: 1.25;
+        }
+
+        .cta p {
+          max-width: 360px;
+          margin: 0 auto 11px;
+          font-size: 11px;
+          line-height: 1.4;
+        }
+
+        .cta .callout {
+          font-size: 16px;
+        }
+
+        .content {
+          padding: 38px 0 45px;
+        }
+
+        .content__inner {
+          width: min(80vw, 380px);
+          display: block;
+        }
+
+        .panel-title {
+          height: 27px;
+          padding: 0 13px;
+          font-size: 11px;
+          line-height: 27px;
+        }
+
+        .article-list {
+          padding-top: 19px;
+        }
+
+        .article {
+          grid-template-columns: 105px minmax(0, 1fr);
+          gap: 13px;
+          margin-bottom: 32px;
+        }
+
+        .article img {
+          width: 105px;
+          height: 82px;
+        }
+
+        .article h3 {
+          margin: -2px 0 3px;
+          font-size: 17px;
+          line-height: 1.2;
+        }
+
+        .article p {
+          font-size: 9px;
+          line-height: 1.45;
+        }
+
+        .contact-panel {
+          margin-top: 48px;
+        }
+
+        .contact-panel .panel-title {
+          margin-bottom: 17px;
+        }
+
+        .contact-form {
+          gap: 8px;
+        }
+
+        .contact-form input {
+          height: 31px;
+          padding: 0 11px;
+          font-size: 9px;
+        }
+
+        .input-icon {
+          right: 10px;
+          width: 12px;
+          height: 12px;
+          font-size: 8px;
+          line-height: 12px;
+        }
+
+        .captcha-row {
+          gap: 8px;
+        }
+
+        .captcha-row span {
+          font-size: 9px;
+        }
+
+        .captcha-row input {
+          width: 31px;
+          height: 31px;
+        }
+
+        .submit-button {
+          width: 58px;
+          height: 31px;
+          font-size: 12px;
+        }
+
+        .footer-main {
+          padding: 39px 0 42px;
+        }
+
+        .footer__inner {
+          width: min(80vw, 380px);
+          display: block;
+        }
+
+        .footer-column {
+          margin-bottom: 26px;
+        }
+
+        .footer-column:last-child {
+          margin-bottom: 0;
+        }
+
+        .footer-column h2 {
+          margin-bottom: 18px;
+          padding-bottom: 8px;
+          font-size: 16px;
+        }
+
+        .footer-column li,
+        .footer-column p,
+        .topic-links a {
+          font-size: 8px;
+          line-height: 1.65;
+        }
+
+        .topic-links {
+          column-gap: 7px;
+          row-gap: 5px;
+        }
+
+        .topic-links a {
+          min-height: 17px;
+          padding: 0 5px;
+        }
+
+        .footer-contact p {
+          margin-bottom: 22px;
+        }
+
+        .copyright {
+          height: 45px;
+          font-size: 8px;
+          line-height: 45px;
+        }
+
+        .copyright__inner {
+          width: min(80vw, 380px);
+        }
+      }
+
+      @media (min-width: 992px) and (max-width: 1180px) {
+        .desktop-nav {
+          gap: 21px;
+        }
+
+        .brand {
+          font-size: 32px;
+        }
+      }
+
+      @media (max-width: 360px) {
+        .brand {
+          font-size: 20px;
+        }
+
+        .hero {
+          height: 126px;
+        }
+
+        .hero h1 {
+          max-width: 230px;
+          font-size: 24px;
+        }
+
+        .cta h2 {
+          max-width: 270px;
+          font-size: 20px;
+        }
+
+        .cta p {
+          max-width: 270px;
+        }
+
+        .article {
+          grid-template-columns: 100px minmax(0, 1fr);
+          gap: 11px;
+        }
+
+        .article img {
+          width: 100px;
+          height: 78px;
+        }
+
+        .article h3 {
+          font-size: 15px;
+        }
+
+        .article p {
+          font-size: 8px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="top-strip">
+      <div class="top-strip__inner">
+        <a class="top-phone" href="tel:5612031900">&#9742; 561-203-1900</a>
+        <nav class="quick-links" aria-label="Service links">
+          <a href="#">Jupiter Pool Services</a>
+          <a href="#">Jupiter Pool Maintenance</a>
+          <a href="#">Jupiter Pool Repair</a>
+          <a href="#">Jupiter Pool Cleaning</a>
+        </nav>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="#">Jupiter Pool Service</a>
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <div class="desktop-services">
+            <a class="with-caret" href="#">Services</a>
+            <div class="desktop-services-menu" aria-label="Services submenu">
+              <a href="#">Pool Cleaning</a>
+              <a href="#">Pool Maintenance</a>
+              <a href="#">Pool Repair</a>
+            </div>
+          </div>
+          <a href="#">Pool Articles</a>
+          <a href="#">Contact Us</a>
+          <a href="#">About</a>
+          <a class="active" href="#">Home</a>
+        </nav>
+        <button
+          id="menuToggle"
+          class="menu-toggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-controls="mobileMenu"
+          aria-expanded="false"
+        >
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <nav id="mobileMenu" class="mobile-menu" aria-label="Mobile navigation">
+        <div class="mobile-menu__list">
+          <span class="service-label">Services</span>
+          <a class="sub-link" href="#">Pool Cleaning</a>
+          <a class="sub-link" href="#">Pool Maintenance</a>
+          <a class="sub-link" href="#">Pool Repair</a>
+          <a href="#">Pool Articles</a>
+          <a href="#">Contact Us</a>
+          <a href="#">About</a>
+          <a href="#">Home</a>
+          <a href="#">Jupiter Pool Services</a>
+          <a href="#">Jupiter Pool Maintenance</a>
+          <a href="#">Jupiter Pool Repair</a>
+          <a href="#">Jupiter Pool Cleaning</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-label="Jupiter Pool Service">
+        <h1>Jupiter Pool Service</h1>
+      </section>
+
+      <section class="services" aria-label="Pool service categories">
+        <div class="service-grid">
+          <article class="service-card">
+            <h2 class="service-card__title">Pool Cleaning</h2>
+            <div class="service-card__body">
+              <img src="assets/pic-1.jpg" alt="Blue pool water" />
+              <p>
+                When you are seeing white flaky buildup on your swimming pool tile,
+                especially near water flow and at the waterline, it&rsquo;s a sign
+                that it just may be time to have your pool tile professionally
+                cleaned. Jupiter Pool Cleaners Can Help! Contact us ...
+              </p>
+              <a class="read-more" href="#">Read More</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <h2 class="service-card__title">Pool Repair</h2>
+            <div class="service-card__body">
+              <img src="assets/pic-2.jpg" alt="Pool patio seating" />
+              <p>
+                Looking for Jupiter, Florida Pool Repair Services? Our Florida Pool
+                Repairs Service provides professional and affordable Jupiter pool
+                repairs. Our expert Pool services can repair any problem; from the
+                smallest ...
+              </p>
+              <a class="read-more" href="#">Read More</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <h2 class="service-card__title">Pool Maintenance</h2>
+            <div class="service-card__body">
+              <img src="assets/pic-3.jpg" alt="Backyard swimming pool" />
+              <p>
+                Jupiter Pool Cleaners maintenance is essential because regular pool
+                maintenance is required to make sure that expensive repairs
+                don&rsquo;t come up. Although a pool repair will be necessary at
+                some point, regular maintenance ...
+              </p>
+              <a class="read-more" href="#">Read More</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="cta">
+        <h2>Pool Service &ndash; Maintenance, Repairs, Upgrades and More!</h2>
+        <p>We offer a wide variety of pool cleaning, pool maintenance and pool repairs services!</p>
+        <p>Questions? Ready to start your first service?</p>
+        <p class="callout">Call 561-203-1900 or contact us today!</p>
+      </section>
+
+      <section class="content" aria-label="Pool articles and contact">
+        <div class="content__inner">
+          <div class="article-panel">
+            <h2 class="panel-title">Pool Cleaning, Maintenance Tips and More!</h2>
+            <div class="article-list">
+              <article class="article">
+                <img src="assets/hero.jpg" alt="Luxury pool at night" />
+                <div>
+                  <h3>Seasonal Pool Checkups</h3>
+                  <p>
+                    O-Rings... There are many items worth checking through out the
+                    season. Simple checks are as common as making sure the pump lid
+                    o-ring is properly lubricated. Products like Jack&rsquo;s Lube or
+                    Magic...
+                  </p>
+                </div>
+              </article>
+
+              <article class="article">
+                <img src="assets/pic-3.jpg" alt="Pool maintenance example" />
+                <div>
+                  <h3>Pool Maintenance FAQ</h3>
+                  <p>
+                    My pool has a bathtub ring... Floating oils, dirt &amp; waste
+                    can combine to form a scum line around the pool; this is why
+                    tile, an easily cleanable surface, is placed at water level
+                    around the...
+                  </p>
+                </div>
+              </article>
+
+              <article class="article">
+                <img src="assets/pic-2.jpg" alt="Pool opening seating area" />
+                <div>
+                  <h3>Spring Pool Opening Tips</h3>
+                  <p>
+                    Opening your swimming pool for the spring can be a lot of work
+                    to do on your own. You can often save money by doing some of the
+                    work yourself, i.e. removing the cover, or vacuuming the pool.
+                    Here is...
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <aside class="contact-panel">
+            <h2 class="panel-title">Contact Us</h2>
+            <form class="contact-form">
+              <label class="field-wrap">
+                <span class="sr-only">Name</span>
+                <input type="text" placeholder="Name" />
+                <span class="input-icon" aria-hidden="true">...</span>
+              </label>
+              <label>
+                <span class="sr-only">Phone</span>
+                <input type="tel" placeholder="Phone" />
+              </label>
+              <label>
+                <span class="sr-only">Email Address</span>
+                <input type="email" placeholder="Email Address" />
+              </label>
+              <div class="captcha-row">
+                <span>14 + 12 =</span>
+                <label>
+                  <span class="sr-only">Captcha answer</span>
+                  <input type="text" />
+                </label>
+                <button class="submit-button" type="submit">Submit</button>
+              </div>
+            </form>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-main">
+        <div class="footer__inner">
+          <section class="footer-column">
+            <h2>Pool &amp; Spa Services</h2>
+            <ul>
+              <li><a href="#">Home</a></li>
+              <li><a href="#">About</a></li>
+              <li><a href="#">Contact Us</a></li>
+              <li><a href="#">Pool Articles</a></li>
+              <li><a href="#">Services</a></li>
+              <li><a href="#">Pool Cleaning</a></li>
+              <li><a href="#">Pool Maintenance</a></li>
+              <li><a href="#">Pool Repair</a></li>
+            </ul>
+          </section>
+
+          <section class="footer-column">
+            <h2>Pool Cleaning Topics</h2>
+            <div class="topic-links">
+              <a href="#">Jupiter Pool Cleaners</a>
+              <a href="#">Jupiter Pool Cleaning</a>
+              <a href="#">Jupiter Pool Maintenance</a>
+              <a href="#">Jupiter Pool Tips</a>
+              <a href="#">Pool Checkups</a>
+              <a href="#">Pool Cleaning Tips</a>
+            </div>
+          </section>
+
+          <section class="footer-column footer-contact">
+            <h2>Contact Us Today!</h2>
+            <p>
+              5500 Military Trail #22<br />
+              Jupiter, FL 33458
+            </p>
+            <p>561-203-1900</p>
+          </section>
+        </div>
+      </div>
+      <div class="copyright">
+        <div class="copyright__inner">
+          &copy; All rights reserved. www.jupiterpoolcleaners.com
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const menuToggle = document.getElementById("menuToggle");
+      const mobileMenu = document.getElementById("mobileMenu");
+
+      function closeMenu() {
+        mobileMenu.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      }
+
+      menuToggle.addEventListener("click", (event) => {
+        event.stopPropagation();
+        const isOpen = mobileMenu.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!mobileMenu.contains(event.target) && !menuToggle.contains(event.target)) {
+          closeMenu();
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          closeMenu();
+        }
+      });
+    </script>
+  </body>
+</html>
